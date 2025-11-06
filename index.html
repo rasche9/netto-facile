@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="manifest" href="manifest.json" />
+<title>Netto Facile</title>
+<style>
+body { font-family: sans-serif; padding: 20px; background: #f6f6f6; }
+.container { max-width: 400px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+input { width: 100%; padding: 10px; margin-top: 8px; font-size: 16px; }
+.box { background: #eee; padding: 12px; border-radius: 6px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Netto Facile</h2>
+<label>Importo Lordo (€)</label>
+<input id="lordo" type="number" value="100" oninput="calcola()">
+
+<div class="box">Imponibile: <span id="imponibile"></span> €</div>
+<div class="box">Contributi: <span id="contributi"></span> €</div>
+<div class="box">Netto (15%): <span id="netto15"></span> €</div>
+<div class="box">Netto (5%): <span id="netto5"></span> €</div>
+</div>
+
+<script>
+function calcola(){
+ let lordo = parseFloat(document.getElementById('lordo').value)||0;
+ let coeff = 0.67;
+ let contribPerc = 0.2623;
+ let tax15 = 0.15;
+ let tax5 = 0.05;
+
+ let imponibile = lordo * coeff;
+ let contributi = imponibile * contribPerc;
+ let netto15 = lordo - (imponibile * tax15) - contributi;
+ let netto5 = lordo - (imponibile * tax5) - contributi;
+
+ document.getElementById('imponibile').textContent = imponibile.toFixed(2);
+ document.getElementById('contributi').textContent = contributi.toFixed(2);
+ document.getElementById('netto15').textContent = netto15.toFixed(2);
+ document.getElementById('netto5').textContent = netto5.toFixed(2);
+}
+calcola();
+</script>
+</body>
+</html>
